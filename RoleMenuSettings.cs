@@ -21,7 +21,7 @@ internal sealed partial class RoleMenu
             foreach (StageRole role in RoleCatalog.AllRoles)
                 signature.Append('|').Append(_config.RoleIsEnabled(role)).Append(':').Append(_config.RoleWeightValue(role));
         }
-        return signature + RoleFilterSignature + _config.TeamCompositionEnabled.Value + ":" + _config.TeamDangerMaximum.Value + ":" + _config.TeamSupportMinimum.Value;
+        return signature + "|" + _config.TeamCompositionEnabled.Value + ":" + _config.TeamDangerMaximum.Value + ":" + _config.TeamSupportMinimum.Value;
     }
 
     private static void RefreshRoleSettingsRows(REPOPopupPage page)
@@ -138,7 +138,6 @@ internal sealed partial class RoleMenu
             {
                 Button(Localized("Draw eligibility"), () => OpenDrawEligibility(page));
                 AddTeamCompositionControls(page, entries);
-                AddRoleFilters(page, entries);
             }
             if (!available) Text(Localized("Waiting for host data."));
             else
@@ -157,7 +156,6 @@ internal sealed partial class RoleMenu
                 if (editable && !hasCandidate) Text(Localized("Draw candidates: 0"));
                 foreach (StageRole role in RoleCatalog.AllRoles)
                 {
-                    if (!MatchesRoleFilter(role)) continue;
                     bool roleEnabled = Enabled(role);
                     string state = Localized(roleEnabled ? "ON" : "OFF");
                     string label = $"[{state}] {RoleCatalog.DisplayName(role)}";

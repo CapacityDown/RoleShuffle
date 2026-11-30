@@ -98,7 +98,6 @@ namespace REPOJP.StageRoles
         private static float ContentWidth(MenuLib.MonoBehaviors.REPOPopupPage p)=>500;
         private static IEnumerable<string> WrapGuideText(object obj,string text,float width,RoleGuideLanguage lang)=>new[]{text};
         private static string Localized(string text)=>RoleText.Get(text,_guideLanguage);
-        private static bool MatchesRoleFilter(StageRole role) => true;
         private static void SwitchView(MenuLib.MonoBehaviors.REPOPopupPage p,RoleMenuView view) { }
         internal static List<RoleMenuEntry> Rows()
         { var result=new List<RoleMenuEntry>(); var page=new MenuLib.MonoBehaviors.REPOPopupPage();OpenDrawEligibility(page); if(!_guideEligibility)throw new Exception(); AddDrawEligibilityRows(page,result);return result; }

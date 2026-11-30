@@ -25,7 +25,7 @@ internal sealed partial class RoleMenu : MonoBehaviour
     private const float RowPadding = 3f;
     private const float RowSpacing = 1.5f;
     private const float LanguageWrapWidthMultiplier = 1f;
-    private const int RoleUiBuildNumber = 604;
+    private const int RoleUiBuildNumber = 605;
     internal static int UiBuildNumber => RoleUiBuildNumber;
 
     private static bool _registered;
@@ -596,11 +596,7 @@ internal sealed partial class RoleMenu : MonoBehaviour
         IReadOnlyDictionary<StageRole, string> descriptions =
             RoleGuideSync.Read(_config, _guideLanguage);
         TMP_Text measurementText = MeasurementText(page);
-        List<StageRole> visibleRoles = new();
-        foreach (StageRole role in RoleCatalog.AllRoles)
-        {
-            if (MatchesRoleFilter(role)) visibleRoles.Add(role);
-        }
+        IReadOnlyList<StageRole> visibleRoles = RoleCatalog.AllRoles;
 
         List<RoleMenuEntry> entries = new(visibleRoles.Count * 4);
         string mode = Localized(_guideEligibility ? "Draw eligibility" : _guideDetails ? "Details" : "Overview");
@@ -615,7 +611,6 @@ internal sealed partial class RoleMenu : MonoBehaviour
             entries.Add(new RoleMenuEntry((_guideEligibility ? "> " : "  ") + Localized("Draw eligibility"),
                 20f, FontStyles.Bold, 36f, false, UseLanguageFont,
                 () => OpenDrawEligibility(page), isControl: true));
-            AddRoleFilters(page, entries);
         }
         if (_guideEligibility)
         {
@@ -624,7 +619,6 @@ internal sealed partial class RoleMenu : MonoBehaviour
             _openSignature = BuildGuideSignature();
             return;
         }
-        if (visibleRoles.Count == 0) entries.Add(new RoleMenuEntry(Localized("No matching roles."), 18, FontStyles.Normal, 40, false, UseLanguageFont));
         for (int roleIndex = 0; roleIndex < visibleRoles.Count; roleIndex++)
         {
             StageRole role = visibleRoles[roleIndex];
@@ -695,7 +689,7 @@ internal sealed partial class RoleMenu : MonoBehaviour
             _guideSignature = payload + "|enabled:" + visibility +
                 "|secrets:" + revealed;
         }
-        return _guideSignature + RoleFilterSignature + "|details:" + _guideDetails + "|eligibility:" + _guideEligibility +
+        return _guideSignature + "|details:" + _guideDetails + "|eligibility:" + _guideEligibility +
             (_guideEligibility ? RoleDrawEligibilitySync.Signature + "|self:" + PlayerIdentity.SteamId(SemiFunc.PlayerGetLocal()) : string.Empty);
     }
 

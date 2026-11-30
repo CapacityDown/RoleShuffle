@@ -166,22 +166,11 @@ namespace REPOJP.StageRoles
         private static string Localized(string text) => RoleText.Get(text, _guideLanguage);
         private static void SwitchView(MenuLib.MonoBehaviors.REPOPopupPage page, RoleMenuView view)
         { _activeView = view; if (view == RoleMenuView.RoleTesting) RefreshRoleTestingRows(page); else if (view == RoleMenuView.BaseUpgrades) RefreshBaseUpgradeRows(page); else if (view == RoleMenuView.BaseUpgradeSettings) RefreshBaseUpgradeSettingsRows(page); else RefreshRoleSettingsRows(page); }
-        private static string _roleQuery = "";
-        private static RoleCategory _roleCategory;
-        private static RoleListScope _roleScope;
         private static void ResetListPosition(MenuLib.MonoBehaviors.REPOPopupPage page) => page.scrollView.SetScrollPosition(0f);
-        private static string RoleFilterSignature => "";
-        private static bool MatchesRoleFilter(StageRole role) => true;
-        private static void AddRoleFilters(MenuLib.MonoBehaviors.REPOPopupPage page, List<RoleMenuEntry> entries)
-        { entries.Add(new RoleMenuEntry("FILTER_CONTROLS",18,TMPro.FontStyles.Normal,36,false)); }
-        private static void AddTeamCompositionControls(MenuLib.MonoBehaviors.REPOPopupPage page, List<RoleMenuEntry> entries)
-        { entries.Add(new RoleMenuEntry("TEAM_CONTROLS",18,TMPro.FontStyles.Normal,36,false)); }
         private static void RenameCustomPreset(MenuLib.MonoBehaviors.REPOPopupPage page, int slot) { }
         private static void RefreshGuideRows(MenuLib.MonoBehaviors.REPOPopupPage page)
-        { var entries = new List<RoleMenuEntry>(); if (AddListOptions(page,entries,"Overview")) AddRoleFilters(page,entries); ApplyEntries(page,entries); }
+        { var entries = new List<RoleMenuEntry>(); AddListOptions(page,entries,"Overview"); ApplyEntries(page,entries); }
         internal static void ShowGuideOptions() { _activeView = RoleMenuView.Guide; RefreshGuideRows(_openPage); }
-        internal static void FilterForChecks(string query, RoleCategory category, RoleListScope scope)
-        { _roleQuery=query; _roleCategory=category; _roleScope=scope; }
         internal static int NoteEditorSlot = -1;
         private static void EditCustomPresetNote(MenuLib.MonoBehaviors.REPOPopupPage page, int slot) => NoteEditorSlot = slot;
         private static void OpenDrawEligibility(MenuLib.MonoBehaviors.REPOPopupPage page) { }

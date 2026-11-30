@@ -76,7 +76,7 @@ PhotonNetwork.MasterClient=new(){ActorNumber=2};Check(RoleDrawEligibilitySync.Re
 PhotonNetwork.MasterClient=new();SceneManager.Active.name="other";Check(RoleDrawEligibilitySync.Read()==null,"old scene rejected");SceneManager.Active.name="stage";
 PhotonNetwork.CurrentRoom=new();RoleDrawEligibilitySync.Tick(controller);
 Check(RoleDrawEligibilitySync.Read()==null,"new room has no stale fallback");
-Check(RoleMenu.Rows().Any(x=>x.Text.Contains("旧版")),"older host absence explained");
+Check(RoleMenu.Rows().Any(x=>x.Text=="ホストから受信待ち"),"missing host data uses the brief pending status");
 PhotonNetwork.IsMasterClient=true;Time.unscaledTime+=3;RoleDrawEligibilitySync.Tick(controller);Check(RoleDrawEligibilitySync.Read()!=null,"new authority publishes");
 controller.Throw=true;Time.unscaledTime+=3;RoleDrawEligibilitySync.Tick(controller);
 Check(RoleDrawEligibilitySync.Read()==null && PhotonNetwork.CurrentRoom.CustomProperties.Count==0,"failed snapshot removes stale data");

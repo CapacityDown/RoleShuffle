@@ -7,7 +7,6 @@
 - Added names for custom preset slots.
 - Added duplication between custom preset slots with a difference preview and confirmation.
 - Added a personal upgrade breakdown page showing role, support and cargo effects alongside actual upgrade levels.
-- Added role-name search and category, enabled and draw-eligibility filters.
 - Added optional team composition controls for support minimums and danger limits, disabled by default.
 - Grouped Role Guide and Role Settings controls into expandable list options.
 - Preserved list scroll positions during settings changes and when returning to a Roles page.

@@ -54,17 +54,6 @@ internal static class QualityOfLifeChecks
             var store=new CustomRolePresets(legacy); Check(store.Available && store.Get(0)!.Name=="","Legacy version loads without name");
             Check(store.TryRename(0,"new")&&new CustomRolePresets(legacy).Get(0)!.Names.Contains("FutureRole"),"Migration retains unknown stored roles");
         }
-        foreach(StageRole role in RoleCatalog.AllRoles)
-        {
-            Check(RoleListFilter.Matches(role,"",RoleCategory.All,RoleListScope.All,false,DrawStatus.Unknown),"All includes off/unknown");
-            Check(RoleListFilter.Matches(role,"",RoleListFilter.Category(role),RoleListScope.Eligible,true,DrawStatus.Conditional),"Conditional roles included");
-            Check(!RoleListFilter.Matches(role,"",RoleCategory.All,RoleListScope.Eligible,true,DrawStatus.Unknown),"Unknown excluded from eligible");
-            Check(!RoleListFilter.Matches(role,"",RoleCategory.All,RoleListScope.Enabled,false,DrawStatus.Eligible),"Disabled excluded from enabled");
-        }
-        Check(RoleListFilter.Matches(StageRole.Jobless," courIER ",RoleCategory.Hardship,RoleListScope.All,true,DrawStatus.Eligible),"Search uses displayed name and ignores case");
-        Check(!RoleListFilter.Matches(StageRole.Superbot,"Superbot",RoleCategory.All,RoleListScope.All,true,DrawStatus.Eligible)&&RoleListFilter.Matches(StageRole.Superbot,"Superbot",RoleCategory.All,RoleListScope.All,true,DrawStatus.Eligible,true),"Hidden name searchable only after reveal");
-        var ordered=RoleCatalog.AllRoles.Where(r=>RoleListFilter.Matches(r,"",RoleCategory.Support,RoleListScope.All,true,DrawStatus.Eligible)).ToArray();
-        Check(ordered.SequenceEqual(ordered.OrderBy(r=>(int)r)),"Filtering preserves numerical order");
         var row=new UpgradeBreakdownRow("Health",2,3,20,-2,4,1,25);
         Check(row.Other==4,"Target includes retained amount without double addition");
         string payload=UpgradeBreakdownCodec.Encode(new(StageRole.Tank,new[]{row}));
@@ -74,23 +63,23 @@ internal static class QualityOfLifeChecks
         foreach(string? bad in new string?[]{null,"",new('x',8193),"2|0|",payload.Replace("1|0|","1|999|"),payload+payload.Split('|')[2],payload.Replace("Health","<tag>"),payload.Replace(",25;",",-1;"),payload.Replace(",25;",",2147483648;")})
             Check(UpgradeBreakdownCodec.Decode(bad)==null,"Invalid breakdown rejected");
         RoleMenu.Show(config);
-        Check(!RoleMenu.Entries.Any(e=>e.Text=="FILTER_CONTROLS" || e.Text=="TEAM_CONTROLS"), "Settings opens with advanced controls collapsed");
+        Check(!RoleMenu.Entries.Any(e=>e.Text.StartsWith("Team composition: ")), "Settings opens with advanced controls collapsed");
         Check(RoleMenu.Entries.Any(e=>e.Text=="PRESETS") && RoleMenu.Entries.Any(e=>e.Role==StageRole.Tank), "Presets and role list remain directly available");
         var expand = RoleMenu.Entries.Single(e=>e.Text=="[+] List options").OnClick!;
         expand();
-        Check(RoleMenu.Entries.Any(e=>e.Text=="FILTER_CONTROLS") && RoleMenu.Entries.Any(e=>e.Text=="TEAM_CONTROLS"), "Disclosure reveals filter and composition controls");
+        Check(RoleMenu.Entries.Any(e=>e.Text=="Team composition: OFF"), "Disclosure retains production team-composition controls");
         RoleMenu.ShowGuideOptions();
         Check(RoleMenu.Entries.Single().Text=="[+] List options — Overview", "Guide has its own collapsed options and visible display mode");
         expand();
         Check(RoleMenu.Entries.Single().Text=="[+] List options — Overview", "Stale settings callback does not alter guide");
         RoleMenu.Entries.Single().OnClick!();
-        Check(RoleMenu.Entries.Any(e=>e.Text=="FILTER_CONTROLS"), "Guide disclosure opens independently");
+        Check(RoleMenu.Entries.Single().Text=="[-] List options — Overview", "Guide disclosure opens independently");
         RoleMenu.Show(config);
-        RoleMenu.FilterForChecks("Tank",RoleCategory.Enhancement,RoleListScope.Enabled);
+        Check(RoleMenu.Entries.Where(e=>e.Role.HasValue).Select(e=>e.Role!.Value).SequenceEqual(RoleCatalog.AllRoles),
+            "Expanded settings show every role in catalog order");
         RoleMenu.Entries.Single(e=>e.Text=="[-] List options").OnClick!();
-        Check(RoleMenu.Entries.Any(e=>e.Text.Contains("Search: Tank") && e.Text.Contains("Enabled roles")), "Collapsed options retain visible active-filter summary");
-        Check(!RoleMenu.Entries.Any(e=>e.Text=="FILTER_CONTROLS"), "Collapsed filters are absent and cannot receive clicks");
-        RoleMenu.FilterForChecks("",RoleCategory.All,RoleListScope.All);
-        Console.WriteLine($"PASS: {checks} duplication, migration, UI confirmation, filter and breakdown checks.");
+        Check(RoleMenu.Entries.Where(e=>e.Role.HasValue).Select(e=>e.Role!.Value).SequenceEqual(RoleCatalog.AllRoles),
+            "Collapsed settings retain all roles, including disabled and hidden placeholders");
+        Console.WriteLine($"PASS: {checks} duplication, migration, UI confirmation, disclosure and breakdown checks.");
     }
 }

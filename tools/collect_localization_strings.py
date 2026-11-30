@@ -53,7 +53,7 @@ def catalog():
         'ROLE SETTINGS', 'Role Settings', 'Role Presets', 'Custom', 'Weight 0',
         'Base Upgrade Settings', 'My Upgrade Details',
         'All', 'Enhancement', 'Support', 'Combat', 'Special', 'Danger', 'Hardship', 'Secret',
-        'Enabled roles', 'Eligible or conditional', 'Minimum support roles', 'Maximum danger roles',
+        'Minimum support roles', 'Maximum danger roles',
     ]:
         result[value] = value
     return result

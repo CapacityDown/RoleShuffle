@@ -12,7 +12,6 @@
     <Compile Include="../../RoleLanguage.cs" Link="RoleLanguage.cs" />
     <Compile Include="../../RoleText.cs" Link="RoleText.cs" />
     <Compile Include="../../RoleMenuPresetCopy.cs" Link="RoleMenuPresetCopy.cs" />
-    <Compile Include="../../RoleListFilter.cs" Link="RoleListFilter.cs" />
     <Compile Include="../../UpgradeBreakdown.cs" Link="UpgradeBreakdown.cs" />
     <Compile Include="../../CustomRolePresets.cs" Link="CustomRolePresets.cs" />
     <Compile Include="../../PresetNoteInputText.cs" Link="PresetNoteInputText.cs" />
@@ -22,6 +21,7 @@
     <Compile Include="../../RoleSelectionSettings.cs" Link="RoleSelectionSettings.cs" />
     <Compile Include="../../RoleMenuSettings.cs" Link="RoleMenuSettings.cs" />
     <Compile Include="../../RoleMenuOptions.cs" Link="RoleMenuOptions.cs" />
+    <Compile Include="../../RoleMenuTeamComposition.cs" Link="RoleMenuTeamComposition.cs" />
     <Compile Include="../../BaseUpgradeDrawSelection.cs" Link="BaseUpgradeDrawSelection.cs" />
     <Compile Include="../../BaseUpgradeSelectionSettings.cs" Link="BaseUpgradeSelectionSettings.cs" />
     <Compile Include="../../BaseUpgradeSaveAdjustments.cs" Link="BaseUpgradeSaveAdjustments.cs" />
