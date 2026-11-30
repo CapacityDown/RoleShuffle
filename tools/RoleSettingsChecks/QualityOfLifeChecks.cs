@@ -73,6 +73,24 @@ internal static class QualityOfLifeChecks
         Check(new UpgradeBreakdownRow("Health",0,0,int.MaxValue,int.MaxValue,int.MaxValue,0,0).Other==-3L*int.MaxValue,"Residual cannot overflow");
         foreach(string? bad in new string?[]{null,"",new('x',8193),"2|0|",payload.Replace("1|0|","1|999|"),payload+payload.Split('|')[2],payload.Replace("Health","<tag>"),payload.Replace(",25;",",-1;"),payload.Replace(",25;",",2147483648;")})
             Check(UpgradeBreakdownCodec.Decode(bad)==null,"Invalid breakdown rejected");
+        RoleMenu.Show(config);
+        Check(!RoleMenu.Entries.Any(e=>e.Text=="FILTER_CONTROLS" || e.Text=="TEAM_CONTROLS"), "Settings opens with advanced controls collapsed");
+        Check(RoleMenu.Entries.Any(e=>e.Text=="PRESETS") && RoleMenu.Entries.Any(e=>e.Role==StageRole.Tank), "Presets and role list remain directly available");
+        var expand = RoleMenu.Entries.Single(e=>e.Text=="[+] List options").OnClick!;
+        expand();
+        Check(RoleMenu.Entries.Any(e=>e.Text=="FILTER_CONTROLS") && RoleMenu.Entries.Any(e=>e.Text=="TEAM_CONTROLS"), "Disclosure reveals filter and composition controls");
+        RoleMenu.ShowGuideOptions();
+        Check(RoleMenu.Entries.Single().Text=="[+] List options — Overview", "Guide has its own collapsed options and visible display mode");
+        expand();
+        Check(RoleMenu.Entries.Single().Text=="[+] List options — Overview", "Stale settings callback does not alter guide");
+        RoleMenu.Entries.Single().OnClick!();
+        Check(RoleMenu.Entries.Any(e=>e.Text=="FILTER_CONTROLS"), "Guide disclosure opens independently");
+        RoleMenu.Show(config);
+        RoleMenu.FilterForChecks("Tank",RoleCategory.Enhancement,RoleListScope.Enabled);
+        RoleMenu.Entries.Single(e=>e.Text=="[-] List options").OnClick!();
+        Check(RoleMenu.Entries.Any(e=>e.Text.Contains("Search: Tank") && e.Text.Contains("Enabled roles")), "Collapsed options retain visible active-filter summary");
+        Check(!RoleMenu.Entries.Any(e=>e.Text=="FILTER_CONTROLS"), "Collapsed filters are absent and cannot receive clicks");
+        RoleMenu.FilterForChecks("",RoleCategory.All,RoleListScope.All);
         Console.WriteLine($"PASS: {checks} duplication, migration, UI confirmation, filter and breakdown checks.");
     }
 }

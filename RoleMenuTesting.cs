@@ -52,7 +52,7 @@ internal sealed partial class RoleMenu
                 {
                     RefreshRoleTestingRows(page);
                     if (_testTarget != targetAtRender || _testChoosePartner != partnerAtRender || _utilityMessage.Length > 0)
-                        page.scrollView.SetScrollPosition(0f);
+                        ResetListPosition(page);
                 }
             } : null;
             entries.Add(new RoleMenuEntry(label, 20, FontStyles.Bold, emblem.HasValue ? 56 : 40, false, UseLanguageFont,

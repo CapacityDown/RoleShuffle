@@ -380,5 +380,6 @@
   "Enabled roles": "Käytössä olevat roolit",
   "Eligible or conditional": "Mahdolliset tai ehdolliset",
   "Minimum support roles": "Tukiroolien vähimmäismäärä",
-  "Maximum danger roles": "Vaarallisten roolien enimmäismäärä"
+  "Maximum danger roles": "Vaarallisten roolien enimmäismäärä",
+  "List options": "Luettelon asetukset"
 }

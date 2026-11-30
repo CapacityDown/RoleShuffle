@@ -8,6 +8,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../RoleMenuScroll.cs" Link="RoleMenuScroll.cs" />
+    <Compile Include="../../RoleMenuScrollPosition.cs" Link="RoleMenuScrollPosition.cs" />
     <Reference Include="0Harmony">
       <HintPath>$(NuGetPackageRoot)harmonyx/2.7.0/lib/netstandard2.0/0Harmony.dll</HintPath>
     </Reference>

@@ -136,5 +136,6 @@ var entry = menuLib.MainModule.Types.Single(t => t.FullName == "MenuLib.Entry");
 var awake = entry.Methods.Single(m => m.Name == "Awake");
 Check(entry.Methods.Any(m => m.Name == "MenuScrollBox_UpdateILHook"), "Obsolete MenuLib hook still exists");
 Check(!awake.Body.Instructions.Any(i => i.Operand is MethodReference m && m.Name == "MenuScrollBox_UpdateILHook"), "Installed MenuLib does not register the obsolete scrollSpeed hook");
+ScrollPositionChecks.Run(game, menuLib);
 Console.WriteLine($"PASS: {checks} scroll checks using installed-game IL and the production transpiler.");
 Console.WriteLine("Unity input polling, patch installation, rendering and scene transitions still require in-game verification.");

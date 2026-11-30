@@ -25,7 +25,7 @@ internal sealed partial class RoleMenu : MonoBehaviour
     private const float RowPadding = 3f;
     private const float RowSpacing = 1.5f;
     private const float LanguageWrapWidthMultiplier = 1f;
-    private const int RoleUiBuildNumber = 601;
+    private const int RoleUiBuildNumber = 603;
     internal static int UiBuildNumber => RoleUiBuildNumber;
 
     private static bool _registered;
@@ -61,6 +61,8 @@ internal sealed partial class RoleMenu : MonoBehaviour
     private static RoleGuideLanguage _guideLanguage = RoleGuideLanguage.English;
     private static bool _assignmentsEnabled = true;
 
+    private static readonly Dictionary<RoleMenuView, float> _viewScrollOffsets = new();
+    private static float? _restoreScrollOffset;
     private float _nextRefreshAt;
 
     internal static bool IsOpen { get; private set; }
@@ -220,6 +222,9 @@ internal sealed partial class RoleMenu : MonoBehaviour
 
         _openPage = page;
         _roleRows.Clear();
+        _viewScrollOffsets.Clear();
+        _restoreScrollOffset = 0f;
+        _guideOptionsExpanded = _settingsOptionsExpanded = false;
         _assignmentsEnabled = assignmentsEnabled;
         _activeView = assignmentsEnabled
             ? RoleMenuView.Assignments
@@ -338,6 +343,9 @@ internal sealed partial class RoleMenu : MonoBehaviour
             return;
         }
 
+        if (_roleRows.Count > 0)
+            _viewScrollOffsets[_activeView] = RoleMenuScrollPosition.Capture(page.menuScrollBox);
+        _restoreScrollOffset = _viewScrollOffsets.TryGetValue(view, out float savedOffset) ? savedOffset : 0f;
         if (view == RoleMenuView.Assignments && _activeView != view)
         {
             _selectedAssignmentKey = string.Empty;
@@ -353,7 +361,6 @@ internal sealed partial class RoleMenu : MonoBehaviour
         _activeView = view;
         _utilityMessage = string.Empty;
         UpdateNavigationLabels();
-        page.scrollView.SetScrollPosition(0f);
         if (view == RoleMenuView.UpgradeDetails)
         { RefreshUpgradeDetails(page); return; }
         if (view == RoleMenuView.RoleTesting)
@@ -379,6 +386,11 @@ internal sealed partial class RoleMenu : MonoBehaviour
             return;
         }
         RefreshBaseUpgradeRows(page);
+    }
+
+    private static void ResetListPosition(REPOPopupPage page)
+    {
+        if (ReferenceEquals(_openPage, page)) _restoreScrollOffset = 0f;
     }
 
     private static bool UseLanguageFont => _guideLanguage != RoleGuideLanguage.English;
@@ -591,16 +603,20 @@ internal sealed partial class RoleMenu : MonoBehaviour
         }
 
         List<RoleMenuEntry> entries = new(visibleRoles.Count * 4);
-        entries.Add(new RoleMenuEntry((!_guideEligibility && !_guideDetails ? "> " : "  ") + Localized("Overview", "概要"),
-            20f, FontStyles.Bold, 36f, false, UseLanguageFont,
-            () => SwitchGuideMode(page, false), isControl: true));
-        entries.Add(new RoleMenuEntry((!_guideEligibility && _guideDetails ? "> " : "  ") + Localized("Details", "詳細"),
-            20f, FontStyles.Bold, 36f, false, UseLanguageFont,
-            () => SwitchGuideMode(page, true), isControl: true));
-        entries.Add(new RoleMenuEntry((_guideEligibility ? "> " : "  ") + Localized("Draw eligibility"),
-            20f, FontStyles.Bold, 36f, false, UseLanguageFont,
-            () => OpenDrawEligibility(page), isControl: true));
-        AddRoleFilters(page, entries);
+        string mode = Localized(_guideEligibility ? "Draw eligibility" : _guideDetails ? "Details" : "Overview");
+        if (AddListOptions(page, entries, mode))
+        {
+            entries.Add(new RoleMenuEntry((!_guideEligibility && !_guideDetails ? "> " : "  ") + Localized("Overview", "概要"),
+                20f, FontStyles.Bold, 36f, false, UseLanguageFont,
+                () => SwitchGuideMode(page, false), isControl: true));
+            entries.Add(new RoleMenuEntry((!_guideEligibility && _guideDetails ? "> " : "  ") + Localized("Details", "詳細"),
+                20f, FontStyles.Bold, 36f, false, UseLanguageFont,
+                () => SwitchGuideMode(page, true), isControl: true));
+            entries.Add(new RoleMenuEntry((_guideEligibility ? "> " : "  ") + Localized("Draw eligibility"),
+                20f, FontStyles.Bold, 36f, false, UseLanguageFont,
+                () => OpenDrawEligibility(page), isControl: true));
+            AddRoleFilters(page, entries);
+        }
         if (_guideEligibility)
         {
             AddDrawEligibilityRows(page, entries);
@@ -661,7 +677,6 @@ internal sealed partial class RoleMenu : MonoBehaviour
         if (!ReferenceEquals(_openPage, page) || _activeView != RoleMenuView.Guide || (!_guideEligibility && _guideDetails == details)) return;
         _guideEligibility = false;
         _guideDetails = details;
-        page.scrollView.SetScrollPosition(0f);
         RefreshGuideRows(page);
     }
 
@@ -941,6 +956,10 @@ internal sealed partial class RoleMenu : MonoBehaviour
         REPOPopupPage page,
         IReadOnlyList<RoleMenuEntry> entries)
     {
+        // Building/resizing rows can update MenuLib's layout repeatedly. Capture
+        // the visible offset before that work and restore against the final size.
+        float scrollOffset = _restoreScrollOffset ?? RoleMenuScrollPosition.Capture(page.menuScrollBox);
+        _restoreScrollOffset = null;
         while (_roleRows.Count < entries.Count)
         {
             _roleRows.Add(CreateRoleRow(page));
@@ -1032,6 +1051,7 @@ internal sealed partial class RoleMenu : MonoBehaviour
             else row.Stepper?.Hide();
         }
         page.scrollView.UpdateElements();
+        RoleMenuScrollPosition.Restore(page.menuScrollBox, scrollOffset);
     }
 
     private static float ContentWidth(REPOPopupPage page)
@@ -1189,6 +1209,9 @@ internal sealed partial class RoleMenu : MonoBehaviour
         _backButton = null;
         _versionLabel = null;
         _roleRows.Clear();
+        _viewScrollOffsets.Clear();
+        _restoreScrollOffset = null;
+        _guideOptionsExpanded = _settingsOptionsExpanded = false;
         _openSignature = string.Empty;
         _selectedAssignmentKey = string.Empty;
         _activeView = RoleMenuView.Assignments;

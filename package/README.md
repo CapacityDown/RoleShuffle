@@ -50,7 +50,7 @@ Lobby/Escape → `ROLES` → `ROLE SETTINGS`: host toggles, including secrets, s
 
 Party-size, context and balance restrictions apply; presets preserve `General.Enabled` and zero weights.
 
-Role Guide and Role Settings offer name search, category filters and enabled/eligible filters. Results stay in role-number order. The eligibility filter includes conditional choices and hides unknown ones.
+Role Guide and Role Settings keep display, search and filter controls inside the expandable **List options** section. Role Settings keeps **PRESETS** directly accessible; team composition controls are also inside List options. Active filters remain visible when collapsed. Setting changes preserve the list position, and returning to a page restores its position while Roles stays open. Name search, category filters and enabled/eligible filters are available. Results stay in role-number order. The eligibility filter includes conditional choices and hides unknown ones.
 
 `ROLE SETTINGS` also offers optional team composition adjustment (default OFF). When ON, it prioritizes the configured minimum support roles and limits danger roles. Disabled roles and unmet player/item conditions stay excluded; candidate shortages may prevent the target or relax the team limits. See the Settings Guide for the role groups.
 
@@ -253,7 +253,7 @@ MODマネージャーで導入するか、`RoleShuffle.dll`をプロファイル
 
 人数・状況・バランスによる抽選制限は引き続き適用されます。全体の抽選が無効の場合や候補がない場合は画面に表示。プリセットを適用しても`General.Enabled`や重み0は変更しません。
 
-「ロールガイド」「ロール設定」は、名前・カテゴリ・有効状態・抽選状況で絞り込めます。番号順は維持されます。抽選対象の絞り込みには条件付きの役職も含み、未確認の役職は含みません。
+「ロールガイド」「ロール設定」の表示・検索・絞り込み操作は、**表示・絞り込み**を開くと利用できます。ロール設定の**プリセット**は直接開け、チーム編成の設定は表示・絞り込み内にあります。折りたたんでも適用中の絞り込み条件を確認できます。設定を変更しても一覧の位置を保ち、Rolesを開いている間は別の画面から戻っても元の位置を表示します。名前・カテゴリ・有効状態・抽選状況で絞り込めます。番号順は維持されます。抽選対象の絞り込みには条件付きの役職も含み、未確認の役職は含みません。
 
 「ロール設定」のチーム構成調整は初期OFFです。ONにすると、支援役の最低人数を優先し、危険役の人数を制限します。無効な役職や人数・アイテム条件を満たさない役職は選びません。候補不足では目標を満たせない場合や人数制限を緩和する場合があります。対象の役職は設定ガイドを参照してください。
 

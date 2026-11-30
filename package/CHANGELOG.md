@@ -9,6 +9,8 @@
 - Added a personal upgrade breakdown page showing role, support and cargo effects alongside actual upgrade levels.
 - Added role-name search and category, enabled and draw-eligibility filters.
 - Added optional team composition controls for support minimums and danger limits, disabled by default.
+- Grouped Role Guide and Role Settings controls into expandable list options.
+- Preserved list scroll positions during settings changes and when returning to a Roles page.
 
 ## 5.0.0
 - Updated compatibility for R.E.P.O. v0.5.0.

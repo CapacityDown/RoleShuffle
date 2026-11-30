@@ -141,6 +141,8 @@
     <Compile Include="PresetNoteInputText.cs" />
     <Compile Include="RoleMenuBaseUpgradeSettings.cs" />
     <Compile Include="RoleMenuScroll.cs" />
+    <Compile Include="RoleMenuScrollPosition.cs" />
+    <Compile Include="RoleMenuOptions.cs" />
     <Compile Include="RoleEmblems.cs" />
     <Compile Include="RoleTestCommandService.cs" />
     <Compile Include="PlayerState.cs" />

@@ -380,5 +380,6 @@
   "Enabled roles": "บทบาทที่เปิดใช้",
   "Eligible or conditional": "สุ่มได้หรือมีเงื่อนไข",
   "Minimum support roles": "จำนวนบทบาทสนับสนุนขั้นต่ำ",
-  "Maximum danger roles": "จำนวนบทบาทอันตรายสูงสุด"
+  "Maximum danger roles": "จำนวนบทบาทอันตรายสูงสุด",
+  "List options": "ตัวเลือกรายการ"
 }

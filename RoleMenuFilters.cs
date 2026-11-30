@@ -27,7 +27,7 @@ internal sealed partial class RoleMenu
             false, UseLanguageFont, () =>
             {
                 if (_openPage != page || _activeView != view) return;
-                action(); page.scrollView.SetScrollPosition(0f); RefreshCurrentRoleList(page);
+                action(); RefreshCurrentRoleList(page);
             }, isControl: true));
         Button(RoleText.Format("Search: {0}", _guideLanguage, _roleQuery.Length == 0 ? Localized("All") : _roleQuery), () =>
             OpenRoleTextEditor(page, Localized("Search roles"), _roleQuery, 40,

@@ -138,9 +138,12 @@ internal sealed partial class RoleMenu
         else
         {
             Button(Localized("PRESETS"), () => SwitchView(page, RoleMenuView.Presets));
-            Button(Localized("Draw eligibility"), () => OpenDrawEligibility(page));
-            AddTeamCompositionControls(page, entries);
-            AddRoleFilters(page, entries);
+            if (AddListOptions(page, entries))
+            {
+                Button(Localized("Draw eligibility"), () => OpenDrawEligibility(page));
+                AddTeamCompositionControls(page, entries);
+                AddRoleFilters(page, entries);
+            }
             if (!available) Text(Localized("Host role settings are not available yet."));
             else
             {
