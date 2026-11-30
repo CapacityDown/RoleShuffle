@@ -381,5 +381,10 @@
   "Eligible or conditional": "可抽選或有條件",
   "Minimum support roles": "最少支援角色數",
   "Maximum danger roles": "最多危險角色數",
-  "List options": "清單選項"
+  "List options": "清單選項",
+  "Latest 50 draws": "最近50次抽選",
+  "Waiting for host data.": "等待主機資料。",
+  "No draw history.": "暫無抽選記錄。",
+  "Review before sharing.": "分享前請檢查內容。",
+  "Draw candidates: 0": "抽選候選：0"
 }

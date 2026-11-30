@@ -11,13 +11,11 @@ internal sealed partial class RoleMenu
             entries.Add(new RoleMenuEntry(line, GuideFontSize, FontStyles.Normal, GuideLineHeight, false, UseLanguageFont)); }
         entries.Add(new RoleMenuEntry(Localized("BASE UPGRADES"), 20, FontStyles.Bold, 40, false, UseLanguageFont,
             () => SwitchView(page, RoleMenuView.BaseUpgrades), isControl: true));
-        Text(Localized("Your actual upgrade levels reported by the host. These are levels, not HP or movement speed."));
         var player = UpgradeBreakdownSync.ReadLocalPlayer();
-        if (player == null) Text(Localized("Waiting for host upgrade details."));
+        if (player == null) Text(Localized("Waiting for host data."));
         else
         {
             Text(RoleText.Format("Role: {0}", _guideLanguage, player.Role.HasValue ? RoleCatalog.AssignmentName(player.Role.Value) : Localized("None")));
-            Text(Localized("Role targets include applicable retained items. Fixed roles can override them. Other changes include purchases or effects outside these entries."));
             foreach (var row in player.Rows)
             {
                 entries.Add(new RoleMenuEntry(DisplayUpgradeName(row.Name) + "  " + row.Actual, 21, FontStyles.Bold, 36, false, UseLanguageFont, separatorBefore: true));

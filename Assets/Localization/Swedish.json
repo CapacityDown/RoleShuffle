@@ -381,5 +381,10 @@
   "Eligible or conditional": "Möjliga eller villkorade",
   "Minimum support roles": "Minsta antal stödroller",
   "Maximum danger roles": "Högsta antal farliga roller",
-  "List options": "Listalternativ"
+  "List options": "Listalternativ",
+  "Latest 50 draws": "Senaste 50 dragningarna",
+  "Waiting for host data.": "Väntar på värddata.",
+  "No draw history.": "Ingen dragningshistorik.",
+  "Review before sharing.": "Granska före delning.",
+  "Draw candidates: 0": "Kandidater: 0"
 }

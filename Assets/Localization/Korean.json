@@ -381,5 +381,10 @@
   "Eligible or conditional": "추첨 대상 또는 조건부",
   "Minimum support roles": "최소 지원 역할 수",
   "Maximum danger roles": "최대 위험 역할 수",
-  "List options": "목록 설정"
+  "List options": "목록 설정",
+  "Latest 50 draws": "최근 추첨 50회",
+  "Waiting for host data.": "호스트 데이터 수신 대기 중.",
+  "No draw history.": "추첨 기록 없음.",
+  "Review before sharing.": "공유 전 내용을 확인하세요.",
+  "Draw candidates: 0": "추첨 후보: 0"
 }

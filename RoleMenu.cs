@@ -25,7 +25,7 @@ internal sealed partial class RoleMenu : MonoBehaviour
     private const float RowPadding = 3f;
     private const float RowSpacing = 1.5f;
     private const float LanguageWrapWidthMultiplier = 1f;
-    private const int RoleUiBuildNumber = 603;
+    private const int RoleUiBuildNumber = 604;
     internal static int UiBuildNumber => RoleUiBuildNumber;
 
     private static bool _registered;
@@ -755,13 +755,13 @@ internal sealed partial class RoleMenu : MonoBehaviour
         {
             if (BaseUpgradeHistory.IsDisplayPreview)
                 Text(Localized("TEST PREVIEW — sample draw history (local only).", "テスト表示 — サンプルの抽選履歴（自分にだけ表示）。"));
-            else Text(Localized("This run's latest 50 draws, newest first. Values are shared levels.", "このセーブの直近50回を新しい順に表示。数値は共有レベルです。"));
+            else Text(Localized("Latest 50 draws"));
             if (BaseUpgradeHistory.DisplayPayload == null)
-                Text(Localized("History has not been received. Older hosts do not provide it.", "履歴を受信していません。旧バージョンのホストは履歴を配信しません。"));
+                Text(Localized("Waiting for host data."));
             else if (!DrawHistoryStore.TryParse(BaseUpgradeHistory.DisplayPayload, out _))
                 Text(Localized("History data is invalid or unsupported. Request a refresh from TOOLS.", "履歴データが不正、または未対応です。TOOLSから表示データを再取得してください。"));
             else if (BaseUpgradeHistory.ReadForDisplay().Count == 0)
-                Text(Localized("No recorded draws in this run. Draws before this update cannot be recovered.", "このセーブに抽選履歴はありません。更新前の抽選結果は復元できません。"));
+                Text(Localized("No draw history."));
             foreach (UpgradeDrawRecord record in BaseUpgradeHistory.ReadForDisplay())
             { Text("\n" + BaseUpgradeHistory.Describe(record, _guideLanguage), separatorBefore: true); }
         }
@@ -769,15 +769,13 @@ internal sealed partial class RoleMenu : MonoBehaviour
         {
             if (TestRoles.Visible) Button(Localized("Change player roles"), () => SwitchView(page, RoleMenuView.RoleTesting));
             Text(Localized("SYNC STATUS", "同期状態") + "\n" + (RoleSyncStatus.Instance?.Describe(_guideLanguage) ?? ""));
-            Text(Localized("Display-data sync status.", "表示データの同期状態です。"));
             Button(Localized("REFRESH DISPLAY DATA", "表示データを再取得"), () => RoleSyncStatus.Instance?.RequestRefresh());
             Button(Localized("HUD EDITOR", "HUD編集モード"), () => RoleHudEditor.Open(_config, page, _roleRows[0].DefaultFont, _guideLanguage));
-            Text(Localized("Adjust HUD position and size.", "HUDの位置とサイズを調整します。"));
             Button(Localized("REPORT A PROBLEM", "不具合レポート"), () => SwitchView(page, RoleMenuView.Report));
         }
         else
         {
-            Text(Localized("Copy or open to create a report. Personal data is partly masked. Review before sharing; no automatic upload.", "コピー・開く操作でレポートを作成。個人情報は一部マスクされます。共有前に確認してください。自動送信はしません。"));
+            Text(Localized("Review before sharing."));
             Button(Localized("COPY REPORT", "レポートをコピー"), () =>
             {
                 StageRolesPlugin.Instance.CreateBugReport();

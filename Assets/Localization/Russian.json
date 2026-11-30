@@ -381,5 +381,10 @@
   "Eligible or conditional": "Доступные или условные",
   "Minimum support roles": "Минимум ролей поддержки",
   "Maximum danger roles": "Максимум опасных ролей",
-  "List options": "Параметры списка"
+  "List options": "Параметры списка",
+  "Latest 50 draws": "Последние 50 розыгрышей",
+  "Waiting for host data.": "Ожидание данных хоста.",
+  "No draw history.": "История розыгрышей пуста.",
+  "Review before sharing.": "Проверьте перед отправкой.",
+  "Draw candidates: 0": "Кандидаты: 0"
 }

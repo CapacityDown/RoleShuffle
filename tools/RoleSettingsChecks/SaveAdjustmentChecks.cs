@@ -257,7 +257,9 @@ internal static class SaveAdjustmentChecks
         GameManager.instance.LobbyForTests = GameManager.LobbyTypes.Public;
         Check(!service.TryAdjustLevel("Health", 1, identity), "Native unsaved lobby cannot promise persistent edits");
         RoleMenu.ShowLevels(config);
-        Check(RoleMenu.Entries.Any(e => e.Text == "Load a saved game to use +/- adjustments."), "Explains unavailable save controls");
+        Check(RoleMenu.Entries.Any(e => e.Adjustment != null) &&
+            RoleMenu.Entries.Where(e => e.Adjustment != null).All(e => e.Adjustment!.Increase == null && e.Adjustment.Decrease == null),
+            "Unavailable save controls stay disabled after removing the explanatory note");
         GameManager.instance.LobbyForTests = GameManager.LobbyTypes.Private;
         GameDirector.instance = null;
         Check(!service.TryAdjustLevel("Health", 1, identity), "No game director cannot call native save");

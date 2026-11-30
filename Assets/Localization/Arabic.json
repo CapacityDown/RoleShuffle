@@ -381,5 +381,10 @@
   "Eligible or conditional": "متاحة أو مشروطة",
   "Minimum support roles": "الحد الأدنى لأدوار الدعم",
   "Maximum danger roles": "الحد الأقصى للأدوار الخطرة",
-  "List options": "خيارات القائمة"
+  "List options": "خيارات القائمة",
+  "Latest 50 draws": "آخر 50 سحبًا",
+  "Waiting for host data.": "بانتظار بيانات المضيف.",
+  "No draw history.": "لا يوجد سجل سحب.",
+  "Review before sharing.": "راجع قبل المشاركة.",
+  "Draw candidates: 0": "خيارات السحب: 0"
 }

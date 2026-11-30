@@ -44,11 +44,9 @@ internal sealed partial class RoleMenu
             entries.Add(new RoleMenuEntry(label, 20, FontStyles.Bold, 40, false, UseLanguageFont, click, isControl: true, isOff: off));
         }
 
-        Text(Localized("ON/OFF applies to future draws."));
-        if (!editable) Text(Localized("Only the host can change Base Upgrade settings."));
         if (_utilityMessage.Length > 0) Text(_utilityMessage);
         Button(Localized("BACK TO BASE UPGRADES"), () => SwitchView(page, RoleMenuView.BaseUpgrades));
-        if (state == null) Text(Localized("Host Base Upgrade settings are not available yet."));
+        if (state == null) Text(Localized("Waiting for host data."));
         else
         {
             Button(RoleText.Format("Truck draw: {0}", _guideLanguage, Localized(state.DrawEnabled ? "ON" : "OFF")),
@@ -63,10 +61,8 @@ internal sealed partial class RoleMenu
                     (state.IsEnabled("AllUpgrades") && _config.TruckUpgradeDrawWeight("AllUpgrades") > 0))) hasCandidate = true;
             }
             Text(RoleText.Format("Enabled draw entries: {0}/{1}", _guideLanguage, count, BaseUpgradeDrawSelection.UpgradeNames.Count));
-            Text(Localized("OFF excludes a type from all draws."));
-            if (!state.ModEnabled) Text(Localized("RoleShuffle is disabled in MOD settings."));
-            if (!state.DrawEnabled) Text(Localized("Truck draws are disabled."));
-            if (editable && !hasCandidate) Text(Localized("No enabled upgrade types can enter the draw with these weights."));
+            if (!state.ModEnabled) Text("RoleShuffle: " + Localized("OFF"));
+            if (editable && !hasCandidate) Text(Localized("Draw candidates: 0"));
             foreach (string name in BaseUpgradeDrawSelection.UpgradeNames)
             {
                 string displayName = name == "AllUpgrades" ? Localized("All Upgrades") : DisplayUpgradeName(name);

@@ -60,14 +60,11 @@ internal sealed partial class RoleMenu
         }
         bool Enabled(StageRole role) => editable ? _config.RoleIsEnabled(role) : RoleGuideSync.IsVisible(role, _config);
 
-        Text(Localized("ON/OFF applies from the next role assignment."));
-        if (!editable) Text(Localized("Only the host can change roles or apply presets."));
         if (_utilityMessage.Length > 0) Text(_utilityMessage);
 
         if (view == RoleMenuView.Presets)
         {
             Button(Localized("BACK TO ROLE SETTINGS"), () => SwitchView(page, RoleMenuView.Settings), separatorBefore: true);
-            Text(Localized("Presets change role ON/OFF only."));
             if (editable)
             {
                 var saved = StageRolesPlugin.Instance.RoleSettings.CustomPresets;
@@ -107,7 +104,6 @@ internal sealed partial class RoleMenu
                         foreach (StageRole role in RoleCatalog.AllRoles)
                             if (draft.Includes(role) != (preset?.Includes(role) ?? false))
                                 Text((draft.Includes(role) ? "+ " : "- ") + RoleCatalog.DisplayName(role));
-                        Text(Localized("Only this saved slot changes. Active role settings stay unchanged."));
                         Button(Localized("Confirm save to this slot"), () => ConfirmPresetTransfer(index, draft));
                         Button(Localized("CANCEL"), ClearPresetTransfer);
                     }
@@ -144,7 +140,7 @@ internal sealed partial class RoleMenu
                 AddTeamCompositionControls(page, entries);
                 AddRoleFilters(page, entries);
             }
-            if (!available) Text(Localized("Host role settings are not available yet."));
+            if (!available) Text(Localized("Waiting for host data."));
             else
             {
                 int enabledCount = 0;
@@ -157,8 +153,8 @@ internal sealed partial class RoleMenu
                 }
                 Text(RoleText.Format("Enabled roles: {0}/{1}", _guideLanguage, enabledCount, RoleCatalog.AllRoles.Count));
                 Text(RoleText.Format("Selection: {0}", _guideLanguage, Localized(RolePresets.MatchingName(Enabled))));
-                if (editable && !_config.Enabled.Value) Text(Localized("Role assignment is disabled in MOD settings."));
-                if (editable && !hasCandidate) Text(Localized("No regular roles with a positive weight are enabled. Random assignment has no candidates."));
+                if (editable && !_config.Enabled.Value) Text("RoleShuffle: " + Localized("OFF"));
+                if (editable && !hasCandidate) Text(Localized("Draw candidates: 0"));
                 foreach (StageRole role in RoleCatalog.AllRoles)
                 {
                     if (!MatchesRoleFilter(role)) continue;

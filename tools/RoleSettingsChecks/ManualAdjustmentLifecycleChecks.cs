@@ -85,8 +85,8 @@ internal static class ManualAdjustmentLifecycleChecks
             RoleMenu.RefreshLevelsIfChanged();
             Check(RoleMenu.Entries.Where(e => e.Adjustment != null).All(e => e.Adjustment!.ShowButtons &&
                 e.Adjustment.Increase == null && e.Adjustment.Decrease == null) &&
-                RoleMenu.Entries.Any(e => e.Text == "+/- is available only in the lobby, truck, or shop."),
-                "Scene change disables controls and explains the restriction even when levels are unchanged");
+                RoleMenu.Entries.Any(e => e.Adjustment != null),
+                "Scene change disables controls even when levels are unchanged, without a repeated restriction note");
         }
         foreach (TestScene scene in new[] { TestScene.LobbyMenu, TestScene.Truck, TestScene.Shop })
         {

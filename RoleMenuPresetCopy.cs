@@ -24,7 +24,7 @@ internal sealed partial class RoleMenu
         _presetTransfer = preset;
         _presetTransferExpected = StageRolesPlugin.Instance.RoleSettings.CustomPresets.Get(slot);
         _presetOverwriteSlot = -1;
-        _utilityMessage = Localized("Review the destination slot below, then confirm.");
+        _utilityMessage = string.Empty;
     }
     private static void ConfirmPresetTransfer(int slot, CustomRolePreset expectedDraft)
     {

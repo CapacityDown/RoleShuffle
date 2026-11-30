@@ -381,5 +381,10 @@
   "Eligible or conditional": "Uygun veya koşullu",
   "Minimum support roles": "En az destek rolü",
   "Maximum danger roles": "En fazla tehlikeli rol",
-  "List options": "Liste seçenekleri"
+  "List options": "Liste seçenekleri",
+  "Latest 50 draws": "Son 50 çekiliş",
+  "Waiting for host data.": "Sunucu verileri bekleniyor.",
+  "No draw history.": "Çekiliş geçmişi yok.",
+  "Review before sharing.": "Paylaşmadan önce inceleyin.",
+  "Draw candidates: 0": "Çekiliş adayları: 0"
 }

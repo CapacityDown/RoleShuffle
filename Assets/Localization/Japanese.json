@@ -292,5 +292,10 @@
   "Eligible or conditional": "抽選対象・条件付き",
   "Minimum support roles": "支援役の最低人数",
   "Maximum danger roles": "危険役の最大人数",
-  "List options": "表示・絞り込み"
+  "List options": "表示・絞り込み",
+  "Latest 50 draws": "直近50回",
+  "Waiting for host data.": "ホストから受信待ち",
+  "No draw history.": "抽選履歴なし",
+  "Review before sharing.": "共有前に内容を確認",
+  "Draw candidates: 0": "抽選候補: 0"
 }

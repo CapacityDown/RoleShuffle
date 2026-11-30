@@ -19,16 +19,14 @@ internal sealed partial class RoleMenu
             foreach (string line in WrapGuideText(MeasurementText(page), value, ContentWidth(page), _guideLanguage))
                 entries.Add(new RoleMenuEntry(line, GuideFontSize, FontStyles.Normal, GuideLineHeight, false, UseLanguageFont));
         }
-        Text(Localized("Your fresh draw under current conditions. Order, team limits and other players' results can change the outcome; eligibility is not a guarantee."));
         RoleDrawSnapshot? snapshot = RoleDrawEligibilitySync.Read();
         string id = PlayerIdentity.SteamId(SemiFunc.PlayerGetLocal());
         IReadOnlyDictionary<StageRole, DrawReason>? rows = null;
         if (snapshot != null) snapshot.Players.TryGetValue(id, out rows);
-        if (snapshot == null) Text(Localized("Waiting for host eligibility data. Older hosts do not provide it."));
+        if (snapshot == null) Text(Localized("Waiting for host data."));
         else
         {
             Text(RoleText.Format("Current players: {0}", _guideLanguage, snapshot.PlayerCount));
-            if (!snapshot.StageKnown) Text(Localized("Outside a generated stage: item-dependent roles remain unconfirmed."));
             if (rows == null) Text(Localized("Waiting for your player information."));
         }
         foreach (StageRole role in RoleCatalog.AllRoles)

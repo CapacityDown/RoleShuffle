@@ -11,6 +11,7 @@
 - Added optional team composition controls for support minimums and danger limits, disabled by default.
 - Grouped Role Guide and Role Settings controls into expandable list options.
 - Preserved list scroll positions during settings changes and when returning to a Roles page.
+- Shortened Roles menu status text and removed redundant notes.
 
 ## 5.0.0
 - Updated compatibility for R.E.P.O. v0.5.0.

@@ -381,5 +381,10 @@
   "Eligible or conditional": "Elegíveis ou condicionais",
   "Minimum support roles": "Mínimo de papéis de suporte",
   "Maximum danger roles": "Máximo de papéis perigosos",
-  "List options": "Opções da lista"
+  "List options": "Opções da lista",
+  "Latest 50 draws": "Últimos 50 sorteios",
+  "Waiting for host data.": "Aguardando dados do anfitrião.",
+  "No draw history.": "Nenhum sorteio registrado.",
+  "Review before sharing.": "Confira antes de compartilhar.",
+  "Draw candidates: 0": "Candidatos ao sorteio: 0"
 }

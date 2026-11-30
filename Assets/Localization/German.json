@@ -381,5 +381,10 @@
   "Eligible or conditional": "Möglich oder bedingt",
   "Minimum support roles": "Mindestzahl Unterstützungsrollen",
   "Maximum danger roles": "Höchstzahl Gefahrenrollen",
-  "List options": "Listenoptionen"
+  "List options": "Listenoptionen",
+  "Latest 50 draws": "Letzte 50 Ziehungen",
+  "Waiting for host data.": "Warte auf Host-Daten.",
+  "No draw history.": "Kein Ziehungsverlauf.",
+  "Review before sharing.": "Vor dem Teilen prüfen.",
+  "Draw candidates: 0": "Ziehungskandidaten: 0"
 }

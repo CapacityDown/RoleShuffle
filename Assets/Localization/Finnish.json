@@ -381,5 +381,10 @@
   "Eligible or conditional": "Mahdolliset tai ehdolliset",
   "Minimum support roles": "Tukiroolien vähimmäismäärä",
   "Maximum danger roles": "Vaarallisten roolien enimmäismäärä",
-  "List options": "Luettelon asetukset"
+  "List options": "Luettelon asetukset",
+  "Latest 50 draws": "Viimeiset 50 arvontaa",
+  "Waiting for host data.": "Odotetaan isännän tietoja.",
+  "No draw history.": "Ei arvontahistoriaa.",
+  "Review before sharing.": "Tarkista ennen jakamista.",
+  "Draw candidates: 0": "Arvontavaihtoehdot: 0"
 }

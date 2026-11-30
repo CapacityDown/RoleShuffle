@@ -381,5 +381,10 @@
   "Eligible or conditional": "Idonei o condizionali",
   "Minimum support roles": "Minimo ruoli di supporto",
   "Maximum danger roles": "Massimo ruoli pericolosi",
-  "List options": "Opzioni elenco"
+  "List options": "Opzioni elenco",
+  "Latest 50 draws": "Ultime 50 estrazioni",
+  "Waiting for host data.": "In attesa dei dati dell’host.",
+  "No draw history.": "Nessuna estrazione registrata.",
+  "Review before sharing.": "Controlla prima di condividere.",
+  "Draw candidates: 0": "Candidati: 0"
 }

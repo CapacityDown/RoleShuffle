@@ -381,5 +381,10 @@
   "Eligible or conditional": "สุ่มได้หรือมีเงื่อนไข",
   "Minimum support roles": "จำนวนบทบาทสนับสนุนขั้นต่ำ",
   "Maximum danger roles": "จำนวนบทบาทอันตรายสูงสุด",
-  "List options": "ตัวเลือกรายการ"
+  "List options": "ตัวเลือกรายการ",
+  "Latest 50 draws": "การสุ่ม 50 ครั้งล่าสุด",
+  "Waiting for host data.": "กำลังรอข้อมูลจากโฮสต์",
+  "No draw history.": "ยังไม่มีประวัติการสุ่ม",
+  "Review before sharing.": "ตรวจสอบก่อนแชร์",
+  "Draw candidates: 0": "ตัวเลือกสำหรับสุ่ม: 0"
 }

@@ -381,5 +381,10 @@
   "Eligible or conditional": "Mulige eller betingede",
   "Minimum support roles": "Minimum støtteroller",
   "Maximum danger roles": "Maksimum farlige roller",
-  "List options": "Listeindstillinger"
+  "List options": "Listeindstillinger",
+  "Latest 50 draws": "Seneste 50 trækninger",
+  "Waiting for host data.": "Venter på værtsdata.",
+  "No draw history.": "Ingen trækningshistorik.",
+  "Review before sharing.": "Gennemse før deling.",
+  "Draw candidates: 0": "Kandidater: 0"
 }

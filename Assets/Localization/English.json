@@ -381,5 +381,10 @@
   "Maximum danger roles": "Maximum danger roles",
   "Duplicate preview": "Duplicate preview",
   "Preset changed. Try again.": "Preset changed. Try again.",
-  "List options": "List options"
+  "List options": "List options",
+  "Latest 50 draws": "Latest 50 draws",
+  "Waiting for host data.": "Waiting for host data.",
+  "No draw history.": "No draw history.",
+  "Review before sharing.": "Review before sharing.",
+  "Draw candidates: 0": "Draw candidates: 0"
 }

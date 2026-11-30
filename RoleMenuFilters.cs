@@ -37,9 +37,6 @@ internal sealed partial class RoleMenu
         string scope = _roleScope == RoleListScope.Enabled ? "Enabled roles" : _roleScope == RoleListScope.Eligible ? "Eligible or conditional" : "All";
         Button(RoleText.Format("Show: {0}", _guideLanguage, Localized(scope)), () =>
             _roleScope = (RoleListScope)(((int)_roleScope + 1) % 3));
-        if (_roleScope == RoleListScope.Eligible)
-            entries.Add(new RoleMenuEntry(Localized("Conditional roles are included; unknown roles are hidden."),
-                16, FontStyles.Normal, 52, true, UseLanguageFont));
         if (_roleQuery.Length > 0 || _roleCategory != RoleCategory.All || _roleScope != RoleListScope.All)
             Button(Localized("Clear filters"), () => { _roleQuery = ""; _roleCategory = RoleCategory.All; _roleScope = RoleListScope.All; });
     }
@@ -54,8 +51,6 @@ internal sealed partial class RoleMenu
         }
         bool editable = RoleSelectionSettings.CanEdit;
         if (!editable) return;
-        void Text(string value) { foreach (var line in WrapGuideText(MeasurementText(page), value, ContentWidth(page), _guideLanguage))
-            entries.Add(new RoleMenuEntry(line, 18, FontStyles.Normal, GuideLineHeight, false, UseLanguageFont)); }
         entries.Add(new RoleMenuEntry(RoleText.Format("Team composition: {0}", _guideLanguage,
             Localized(_config.TeamCompositionEnabled.Value ? "ON" : "OFF")), 20, FontStyles.Bold, 40, false, UseLanguageFont,
             () => { if (_openPage != page || _activeView != RoleMenuView.Settings) return;
@@ -73,6 +68,5 @@ internal sealed partial class RoleMenu
                 18, FontStyles.Normal, 36, false, UseLanguageFont,
                 adjustment: new RoleMenuAdjustment(value, Adjust(-1), Adjust(1))));
         }
-        Text(Localized("Applies to future draws. Support is prioritized; team limits relax only when candidates run out. Disabled roles and player/item requirements stay excluded."));
     }
 }

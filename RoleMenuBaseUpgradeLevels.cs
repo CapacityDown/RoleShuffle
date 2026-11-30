@@ -47,20 +47,11 @@ internal sealed partial class RoleMenu
             () => { if (_openPage == page && _activeView == RoleMenuView.BaseUpgrades) SwitchView(page, RoleMenuView.BaseUpgradeSettings); }));
         entries.Add(new RoleMenuEntry(Localized("MY UPGRADE DETAILS"), 20, FontStyles.Bold, 40, false, UseLanguageFont,
             () => SwitchView(page, RoleMenuView.UpgradeDetails), isControl: true));
-        if (upgrades.Count == 0) Text(Localized("Base Upgrade data is not available yet."));
+        if (upgrades.Count == 0) Text(Localized("Waiting for host data."));
         else
         {
             bool manualDisabled = !BaseUpgradeSync.ManualAdjustmentEnabled(_config);
-            if (!manualDisabled)
-            {
-                Text(Localized("+/- adjustments are saved with this game data."));
-                if (!RoleSelectionSettings.CanEdit) Text(Localized("Only the host can change Base Upgrade settings."));
-                else if (!BaseUpgradeSelectionSettings.CanAdjustInCurrentScene)
-                    Text(Localized("+/- is available only in the lobby, truck, or shop."));
-                else if (BaseUpgradeManualStore.SaveIdentity.Length == 0)
-                    Text(Localized("Load a saved game to use +/- adjustments."));
-                if (_utilityMessage.Length > 0) Text(_utilityMessage);
-            }
+            if (!manualDisabled && _utilityMessage.Length > 0) Text(_utilityMessage);
             string saveIdentity = BaseUpgradeManualStore.SaveIdentity;
             foreach (BaseUpgradeSnapshot upgrade in upgrades)
             {

@@ -321,10 +321,10 @@ GameManager.instance = new();
 service.TryApplyPreset(RolePreset.Standard);
 foreach (StageRole role in roles) service.TrySetEnabled(role, false);
 RoleMenu.Show(config);
-Check(RoleMenu.Entries.Any(e => e.Text.StartsWith("No regular roles")), "Empty candidate pool is visible");
+Check(RoleMenu.Entries.Any(e => e.Text == "Draw candidates: 0"), "Empty candidate pool is visible");
 config.Enabled.Value = false;
 RoleMenu.Show(config);
-Check(RoleMenu.Entries.Any(e => e.Text == "Role assignment is disabled in MOD settings."), "Global disabled setting is visible");
+Check(RoleMenu.Entries.Any(e => e.Text == "RoleShuffle: OFF"), "Global disabled setting is visible");
 foreach (RoleGuideLanguage language in Enum.GetValues<RoleGuideLanguage>())
 {
     var catalog = RoleText.Catalog(language);
@@ -410,7 +410,7 @@ foreach (string malformed in new[] { "", "unavailable", "11", new string('1', 14
 }
 PhotonNetwork.CurrentRoom.CustomProperties.Remove(BaseUpgradeSettingsSync.PropertyKey);
 RoleMenu.ShowBase(config);
-Check(RoleMenu.Entries.Any(e => e.Text == "Host Base Upgrade settings are not available yet.") && RoleMenu.Entries.All(e => !e.Text.StartsWith("[")), "Old host does not fabricate selection");
+Check(RoleMenu.Entries.Any(e => e.Text == "Waiting for host data.") && RoleMenu.Entries.All(e => !e.Text.StartsWith("[")), "Old host does not fabricate selection");
 PhotonNetwork.IsMasterClient = true;
 string beforePublish = BaseUpgradeSync.LocalPublishSignature(config);
 config.BaseUpgradeDrawEnabledEntry("Health")!.Value = true;
@@ -422,7 +422,7 @@ Check(!baseService.TrySetDrawEnabled(true), "No active game cannot change draw s
 GameManager.instance = new();
 foreach (string name in names) baseService.TrySetEnabled(name, false);
 RoleMenu.ShowBase(config);
-Check(RoleMenu.Entries.Any(e => e.Text.StartsWith("No enabled upgrade")), "Empty selection explained");
+Check(RoleMenu.Entries.Any(e => e.Text == "Draw candidates: 0"), "Empty selection explained");
 foreach (var language in Enum.GetValues<RoleGuideLanguage>())
 {
     RoleMenu.ShowBase(config, language);
