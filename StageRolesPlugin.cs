@@ -10,8 +10,8 @@ using UnityEngine.SceneManagement;
 namespace REPOJP.StageRoles;
 
 [BepInPlugin(PluginGuid, PluginName, PluginVersion)]
-[BepInDependency(RepoConfigGuid, "1.2.7")]
-[BepInDependency(MenuLibGuid, "2.6.2")]
+[BepInDependency(RepoConfigGuid, "1.3.0")]
+[BepInDependency(MenuLibGuid, "2.6.3")]
 [BepInDependency(StageFluxGuid, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class StageRolesPlugin : BaseUnityPlugin
 {

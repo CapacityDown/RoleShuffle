@@ -44,6 +44,6 @@ try {
     $update = $roulette.Methods | Where-Object Name -eq Update
     Check (Calls $update 'GameLocalization' 'get_Revision') 'Visible roulette ignores same-locale translation changes'
     Check (Calls $update 'BaseUpgradeDrawRuntime' 'SetUpgradeSlot') 'Visible roulette does not refresh the shown upgrade'
-    "PASS: $script:checks R.E.P.O. v0.5.1 localization and built-plugin refresh contracts. In-game rendering remains untested."
+    "PASS: $script:checks native localization and built-plugin refresh contracts. In-game rendering remains untested."
 }
 finally { $plugin.Dispose(); $game.Dispose() }

@@ -162,11 +162,16 @@ historical version numbers, deployment profiles and superseded design choices.
   for same-language custom-translation reloads and refresh visible roulette names.
   Verify against the installed game and preserve prior release ZIPs.
 
+- On 2026-11-30 the user requested current stable game and dependency support.
+  Target R.E.P.O. v0.5.4, MenuLib 2.6.3 and REPOConfig 1.3.0; BepInExPack
+  5.4.2305 remains current. Keep MOD version 5.0.1 and preserve game-side
+  frame-rate-independent grab rotation rather than adding another correction.
+
 ## Builds and deployment
 
-- Compile against the installed R.E.P.O. v0.5.1 managed assemblies. Set
+- Compile against the installed R.E.P.O. v0.5.4 managed assemblies. Set
   `REPO_GAME_DIR` or local `Directory.Repo.props`; do not commit game DLLs.
-  Require MenuLib 2.6.2 and REPOConfig 1.2.7 from REPOModding.
+  Require MenuLib 2.6.3 and REPOConfig 1.3.0 from REPOModding.
 - Increment the Role UI build number before each main build attempt. Keep the
   build number in the Role UI, and include it when reporting a build result.
 - Build Release with automatic profile copying disabled:
