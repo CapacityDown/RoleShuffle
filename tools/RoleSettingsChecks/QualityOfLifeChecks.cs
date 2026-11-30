@@ -26,25 +26,16 @@ internal static class QualityOfLifeChecks
         Check(service.TryRenameCustomPreset(0, " 初心者 ") && service.CustomPresets.Get(0)!.Name == "初心者", "Name normalized");
         Check(!service.TryRenameCustomPreset(1,"empty"), "Empty slot cannot be renamed");
         string live = File.ReadAllText(path); var saved = service.CustomPresets.Get(0)!;
-        Check(service.TryCopyCustomPreset(0,1,false) && !service.TryCopyCustomPreset(0,0,false) && !service.TryCopyCustomPreset(0,1,false), "Copy respects occupied slot and source");
+        Check(service.TrySaveCustomPreset(1) && service.TryRenameCustomPreset(1,saved.Name) && service.TrySetCustomPresetNote(1,saved.Note), "Saved slot metadata can be edited");
         Check(service.TrySaveCustomPreset(1,true) && service.CustomPresets.Get(1)!.Name == saved.Name && service.CustomPresets.Get(1)!.Note == saved.Note, "Overwrite selection retains metadata");
-        Check(File.ReadAllText(path) == live, "Metadata and duplication never change active config");
+        Check(File.ReadAllText(path) == live, "Metadata edits never change active config");
         Check(new RoleSelectionSettings(config,file).CustomPresets.Get(1)!.Name == saved.Name, "Name survives restart");
         Check(service.TryRenameCustomPreset(1,new string('a',31)+"😀") && service.CustomPresets.Get(1)!.Name.Length == 31, "Name boundary preserves UTF16 pair");
-        RoleMenu.Show(config, presets:true);
-        RoleMenu.Entries.First(e=>e.Text=="Duplicate to: Custom 3").OnClick!();
-        Check(service.CustomPresets.Get(2)==null && File.ReadAllText(path)==live, "Duplication only previews");
-        Action stale=RoleMenu.Entries.Single(e=>e.Text=="Confirm save to this slot").OnClick!;
-        service.TrySaveCustomPreset(2); var before=service.CustomPresets.Get(2); stale();
-        Check(ReferenceEquals(before,service.CustomPresets.Get(2)) && !RoleMenu.Entries.Any(e=>e.Text=="Confirm save to this slot"), "Changed destination invalidates confirmation");
-        RoleMenu.Entries.First(e=>e.Text=="Duplicate to: Custom 3").OnClick!();
-        RoleMenu.Entries.Single(e=>e.Text=="Confirm save to this slot").OnClick!();
-        Check(service.CustomPresets.Get(2)!.Name==saved.Name && File.ReadAllText(path)==live, "Confirmed duplicate stores only destination");
         string disk=File.ReadAllText(presets); int rev=service.CustomPresets.Revision;
         using(File.Open(presets,FileMode.Open,FileAccess.Read,FileShare.None))
         { bool failed=false;try{service.TryRenameCustomPreset(0,"lost");}catch(IOException){failed=true;} Check(failed&&service.CustomPresets.Revision==rev&&service.CustomPresets.Get(0)!.Name==saved.Name,"Rename disk failure is atomic"); }
         SemiFunc.Multiplayer=true;PhotonNetwork.IsMasterClient=false;
-        Check(!service.TryRenameCustomPreset(0,"guest")&&!service.TryCopyCustomPreset(0,1,true)&&!service.TryStoreCustomPreset(0,saved,true)&&!service.TrySetTeamComposition(true)&&!service.TryAdjustTeamTarget(true,1),"Guest cannot mutate host presets or team settings");
+        Check(!service.TryRenameCustomPreset(0,"guest")&&!service.TrySaveCustomPreset(0,true)&&!service.TrySetCustomPresetNote(0,"guest")&&!service.TrySetTeamComposition(true)&&!service.TryAdjustTeamTarget(true,1),"Guest cannot mutate host presets or team settings");
         Check(File.ReadAllText(presets)==disk,"Guest denial leaves file intact");
         SemiFunc.Multiplayer=false; PhotonNetwork.IsMasterClient=true;
         foreach(int schema in new[]{1,2})
@@ -80,6 +71,6 @@ internal static class QualityOfLifeChecks
         RoleMenu.Entries.Single(e=>e.Text=="[-] List options").OnClick!();
         Check(RoleMenu.Entries.Where(e=>e.Role.HasValue).Select(e=>e.Role!.Value).SequenceEqual(RoleCatalog.AllRoles),
             "Collapsed settings retain all roles, including disabled and hidden placeholders");
-        Console.WriteLine($"PASS: {checks} duplication, migration, UI confirmation, disclosure and breakdown checks.");
+        Console.WriteLine($"PASS: {checks} preset metadata, migration, disclosure and breakdown checks.");
     }
 }

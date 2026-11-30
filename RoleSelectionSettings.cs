@@ -16,8 +16,6 @@ internal sealed class RoleSelectionSettings(StageRolesConfig settings, ConfigFil
         CanEdit && CustomPresets.TrySetNote(slot, note);
 
     internal bool TryRenameCustomPreset(int slot, string? name) => CanEdit && CustomPresets.TryRename(slot, name);
-    internal bool TryStoreCustomPreset(int slot, CustomRolePreset preset, bool overwrite) => CanEdit && CustomPresets.TryStore(slot, preset, overwrite);
-    internal bool TryCopyCustomPreset(int source, int destination, bool overwrite) => CanEdit && CustomPresets.TryCopy(source, destination, overwrite);
 
     internal bool TryApplyCustomPreset(int slot)
     {

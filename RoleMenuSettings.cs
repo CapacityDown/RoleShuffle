@@ -10,6 +10,18 @@ internal sealed partial class RoleMenu
 {
     private static int _presetOverwriteSlot = -1;
 
+    private static string PresetLabel(int slot, CustomRolePreset? preset)
+    {
+        string label = RoleText.Format("Custom {0}", _guideLanguage, slot + 1);
+        return preset == null || preset.Name.Length == 0 ? label : label + " — " + preset.Name;
+    }
+    private static void RefreshCurrentRoleList(REPOPopupPage page)
+    {
+        if (_activeView == RoleMenuView.Guide) RefreshGuideRows(page);
+        else RefreshRoleSettingsRows(page);
+    }
+
+
     private static string RoleSettingsSignature()
     {
         bool editable = RoleSelectionSettings.CanEdit;
@@ -87,26 +99,6 @@ internal sealed partial class RoleMenu
                         if (StageRolesPlugin.Instance.RoleSettings.TryApplyCustomPreset(index)) SwitchView(page, RoleMenuView.Settings);
                     }, preset != null);
                     Button(RoleText.Format("Rename: {0}", _guideLanguage, name), () => RenameCustomPreset(page, index), preset != null);
-                    if (preset != null)
-                        for (int destination = 0; destination < CustomRolePresets.Capacity; destination++)
-                        {
-                            int target = destination;
-                            if (target == index) continue;
-                            Button(RoleText.Format("Duplicate to: {0}", _guideLanguage, PresetLabel(target, saved.Get(target))),
-                                () => PreviewPresetCopy(index, target));
-                        }
-                    if (_presetTransferSlot == index && _presetTransfer != null)
-                    {
-                        var draft = _presetTransfer;
-                        Text(Localized("Duplicate preview"));
-                        Text(PresetLabel(index, draft));
-                        Text(RoleText.Format("Note: {0}", _guideLanguage, draft.Note));
-                        foreach (StageRole role in RoleCatalog.AllRoles)
-                            if (draft.Includes(role) != (preset?.Includes(role) ?? false))
-                                Text((draft.Includes(role) ? "+ " : "- ") + RoleCatalog.DisplayName(role));
-                        Button(Localized("Confirm save to this slot"), () => ConfirmPresetTransfer(index, draft));
-                        Button(Localized("CANCEL"), ClearPresetTransfer);
-                    }
                     bool confirm = preset != null && _presetOverwriteSlot == index;
                     string key = confirm ? "Confirm overwrite: {0}" : preset == null ? "Save current: {0}" : "Overwrite: {0}";
                     Button(RoleText.Format(key, _guideLanguage, name), () =>

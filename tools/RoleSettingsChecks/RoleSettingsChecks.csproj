@@ -11,7 +11,6 @@
     <Compile Include="../../TruckDrawWeight.cs" Link="TruckDrawWeight.cs" />
     <Compile Include="../../RoleLanguage.cs" Link="RoleLanguage.cs" />
     <Compile Include="../../RoleText.cs" Link="RoleText.cs" />
-    <Compile Include="../../RoleMenuPresetCopy.cs" Link="RoleMenuPresetCopy.cs" />
     <Compile Include="../../UpgradeBreakdown.cs" Link="UpgradeBreakdown.cs" />
     <Compile Include="../../CustomRolePresets.cs" Link="CustomRolePresets.cs" />
     <Compile Include="../../PresetNoteInputText.cs" Link="PresetNoteInputText.cs" />

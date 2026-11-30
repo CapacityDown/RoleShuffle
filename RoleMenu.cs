@@ -25,7 +25,7 @@ internal sealed partial class RoleMenu : MonoBehaviour
     private const float RowPadding = 3f;
     private const float RowSpacing = 1.5f;
     private const float LanguageWrapWidthMultiplier = 1f;
-    private const int RoleUiBuildNumber = 605;
+    private const int RoleUiBuildNumber = 606;
     internal static int UiBuildNumber => RoleUiBuildNumber;
 
     private static bool _registered;
@@ -354,7 +354,6 @@ internal sealed partial class RoleMenu : MonoBehaviour
         if (_activeView != view)
         {
             _presetOverwriteSlot = -1;
-            ClearPresetTransfer();
             _testTarget = string.Empty;
             _testChoosePartner = false;
         }

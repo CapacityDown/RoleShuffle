@@ -99,22 +99,9 @@ internal sealed class CustomRolePresets
         if (preset == null) return false;
         string normalized = NormalizeNote(name, maximum: MaximumNameLength);
         if (normalized == preset.Name) return true;
-        return TryStore(slot, new CustomRolePreset(preset.Names, preset.Note, normalized), true);
-    }
-
-    internal bool TryStore(int slot, CustomRolePreset preset, bool overwrite)
-    {
-        if (!Available || slot < 0 || slot >= Capacity || (_slots[slot] != null && !overwrite)) return false;
         var next = (CustomRolePreset?[])_slots.Clone();
-        next[slot] = new CustomRolePreset(preset.Names, NormalizeNote(preset.Note),
-            NormalizeNote(preset.Name, maximum: MaximumNameLength));
+        next[slot] = new CustomRolePreset(preset.Names, preset.Note, normalized);
         return Write(next);
-    }
-
-    internal bool TryCopy(int source, int destination, bool overwrite)
-    {
-        var preset = Get(source);
-        return source != destination && preset != null && TryStore(destination, preset, overwrite);
     }
 
     // Single-line plain text. Avoid splitting UTF-16 pairs at the input limit.

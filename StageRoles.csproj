@@ -131,7 +131,6 @@
     <Compile Include="RoleMenuBaseUpgradeLevels.cs" />
     <Compile Include="RoleMenuSettings.cs" />
     <Compile Include="RoleMenuPresetNotes.cs" />
-    <Compile Include="RoleMenuPresetCopy.cs" />
     <Compile Include="RoleMenuTeamComposition.cs" />
     <Compile Include="UpgradeBreakdown.cs" />
     <Compile Include="UpgradeBreakdownSync.cs" />

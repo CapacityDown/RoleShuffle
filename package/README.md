@@ -38,7 +38,7 @@ Install with a mod manager or place `RoleShuffle.dll` in the profile's `BepInEx/
 
 Lobby/Escape → `ROLES` → `ROLE SETTINGS`: host toggles, including secrets, share MOD settings and affect future assignments. Guests can view supported hosts’ settings.
 
-`PRESETS` changes role ON/OFF only; weights, abilities, balance, Base Upgrades and HUD stay. Weight 0 stays excluded. Save the current selection in `Custom 1–3`, apply it later, or confirm an overwrite. Slots persist across restarts in the current profile. Use `Rename` (up to 32 characters) and `Edit note` (up to 120 characters) to identify saved slots. Leave a field blank to clear it. Overwriting the role selection keeps both. To duplicate a slot, choose its destination, review the differences and confirm. Duplication changes that saved slot only; use `Apply` to change future role assignments.
+`PRESETS` changes role ON/OFF only; weights, abilities, balance, Base Upgrades and HUD stay. Weight 0 stays excluded. Save the current selection in `Custom 1–3`, apply it later, or confirm an overwrite. Slots persist across restarts in the current profile. Use `Rename` (up to 32 characters) and `Edit note` (up to 120 characters) to identify saved slots. Leave a field blank to clear it. Overwriting the role selection keeps both.
 
 |Preset|Enabled roles|Play style|
 |---|---|---|
@@ -241,7 +241,7 @@ MODマネージャーで導入するか、`RoleShuffle.dll`をプロファイル
 
 `プリセット`は役職のON/OFFだけを変更し、重み・能力値・バランス・Base Upgrade・HUDは維持します。重み0は抽選されません。「カスタム1～3」に現在の構成を保存して再適用でき、上書きは確認後に実行します。保存枠は同じプロファイルの再起動後も保持します。保存済みの枠は「メモ編集」で120文字まで記録できます。空欄で保存するとメモを削除し、プリセットの上書き時はメモを保持します。
 
-保存済みの枠は「名前を変更」（32文字まで）と「メモを編集」（120文字まで）で整理できます。空欄にすると消去し、抽選設定の上書き時は名前・メモを保持します。別枠への複製は、保存先と差分を確認して確定してください。複製だけでは現在の抽選設定は変わりません。変更する場合は「適用」を選びます。
+保存済みの枠は「名前を変更」（32文字まで）と「メモを編集」（120文字まで）で整理できます。空欄にすると消去し、抽選設定の上書き時は名前・メモを保持します。
 
 |プリセット|有効なロール数|遊び方|
 |---|---|---|
